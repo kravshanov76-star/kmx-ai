@@ -1,0 +1,6 @@
+*.pt
+*.bz2
+viki_toza.txt
+matn_*.txt
+*.log
+__pycache__/
