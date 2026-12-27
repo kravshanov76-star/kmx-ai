@@ -5,7 +5,7 @@ from model import KMXModel
 torch.set_num_threads(4)
 sp = spm.SentencePieceProcessor(model_file="token.model")
 matn = open("matn_50mb.txt", encoding="utf-8").read()
-matn += "\n" + open("katta_matn.txt", encoding="utf-8").read() * 5
+matn += "\n" + open("katta_matn.txt", encoding="utf-8").read()
 tokenlar = sp.encode(matn)
 data = torch.tensor(tokenlar, dtype=torch.long)
 print("tokenlar:", len(data), "lugat:", sp.vocab_size(), flush=True)
