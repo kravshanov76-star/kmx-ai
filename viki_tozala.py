@@ -16,6 +16,8 @@ with bz2.open("viki.xml.bz2", "rb") as f:
             matn = re.sub(r"\[https?://\S+ ([^\]]*)\]", r"\1", matn)
             matn = re.sub(r"={2,}[^=]+={2,}", "", matn)
             matn = re.sub(r"<[^>]+>", "", matn)
+            matn = matn.replace("&nbsp;", " ").replace("&amp;", "&")
+            matn = "\n".join(q for q in matn.split("\n") if not q.strip().startswith(("|", "!", "{|")))
             matn = matn.replace("'''", "").replace("''", "")
             matn = re.sub(r"\n{3,}", "\n\n", matn).strip()
             if len(matn) > 300:
